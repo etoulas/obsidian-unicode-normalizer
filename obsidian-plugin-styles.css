@@ -1,0 +1,53 @@
+/* Unicode Text Normalizer Plugin Styles */
+
+.unicode-preview-original,
+.unicode-preview-normalized {
+	background-color: var(--background-secondary);
+	border-radius: var(--radius-s);
+	padding: var(--size-4-3);
+	margin: var(--size-4-2) 0;
+	font-family: var(--font-monospace);
+	white-space: pre-wrap;
+	word-wrap: break-word;
+	max-height: 200px;
+	overflow-y: auto;
+}
+
+.unicode-preview-original {
+	border-left: 3px solid var(--color-accent);
+}
+
+.unicode-preview-normalized {
+	border-left: 3px solid var(--color-green);
+}
+
+/* Button styling for the preview modal */
+.modal .unicode-normalizer-buttons {
+	display: flex;
+	gap: var(--size-4-2);
+	justify-content: flex-end;
+	margin-top: var(--size-4-4);
+}
+
+.modal .unicode-normalizer-buttons button {
+	padding: var(--size-4-2) var(--size-4-4);
+	border-radius: var(--radius-s);
+	border: 1px solid var(--background-modifier-border);
+	background-color: var(--background-primary);
+	color: var(--text-normal);
+	cursor: pointer;
+}
+
+.modal .unicode-normalizer-buttons button:hover {
+	background-color: var(--background-modifier-hover);
+}
+
+.modal .unicode-normalizer-buttons button:first-child {
+	background-color: var(--color-accent);
+	color: var(--text-on-accent);
+	border-color: var(--color-accent);
+}
+
+.modal .unicode-normalizer-buttons button:first-child:hover {
+	background-color: var(--color-accent-hover);
+}
