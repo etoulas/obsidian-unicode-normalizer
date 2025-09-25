@@ -96,7 +96,9 @@ export default class UnicodeNormalizerPlugin extends Plugin {
 
 	convertUnicodeToRegular(text: string): string {
 		if (!text) return text || '';
-		return text.replace(/[\uD835][\uDC00-\uDFFF]/g, (char) => {
+		// Convert non-string inputs to strings
+		const textStr = String(text);
+		return textStr.replace(/[\uD835][\uDC00-\uDFFF]/g, (char) => {
 			const code = char.codePointAt(0);
 			if (!code) return char;
 
