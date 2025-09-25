@@ -47,6 +47,10 @@ export default class UnicodeNormalizerPlugin extends Plugin {
 		this.addSettingTab(new UnicodeNormalizerSettingTab(this.app, this));
 	}
 
+	override async onunload() {
+		// Cleanup code here if needed
+	}
+
 	normalizeSelectedText(editor: Editor) {
 		const selection = editor.getSelection();
 		if (!selection) {
@@ -91,7 +95,8 @@ export default class UnicodeNormalizerPlugin extends Plugin {
 	}
 
 	convertUnicodeToRegular(text: string): string {
-		return text.replace(/[\u1D400-\u1D7FF]/g, (char) => {
+		if (!text) return text || '';
+		return text.replace(/[\uD835][\uDC00-\uDFFF]/g, (char) => {
 			const code = char.codePointAt(0);
 			if (!code) return char;
 
