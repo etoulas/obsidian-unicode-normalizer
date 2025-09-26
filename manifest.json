@@ -6,6 +6,5 @@
 	"description": "Convert Unicode mathematical characters (bold, italic, script, etc.) back to regular text.",
 	"isDesktopOnly": false,
 	"minAppVersion": "1.9.12",
-	"version": "1.0.0",
-	"js": "main.js"
+	"version": "1.0.0"
 }
