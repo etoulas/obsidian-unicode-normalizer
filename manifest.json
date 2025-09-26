@@ -3,10 +3,9 @@
 	"name": "Unicode Text Normalizer",
 	"author": "Tim Toulas",
 	"authorUrl": "https://toulas.ch/blog/",
-	"description": "Convert Unicode mathematical characters (bold, italic, script, etc.) back to regular text",
+	"description": "Convert Unicode mathematical characters (bold, italic, script, etc.) back to regular text.",
 	"isDesktopOnly": false,
-	"minAppVersion": "0.15.0",
+	"minAppVersion": "1.9.12",
 	"version": "1.0.0",
-	"js": "main.js",
-	"fundingUrl": "https://toulas.ch/blog/"
+	"js": "main.js"
 }
