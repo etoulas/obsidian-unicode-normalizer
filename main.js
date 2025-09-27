@@ -84,7 +84,9 @@ class UnicodeNormalizerPlugin extends obsidian_1.Plugin {
     convertUnicodeToRegular(text) {
         if (!text)
             return text || '';
-        return text.replace(/[\uD835][\uDC00-\uDFFF]/g, (char) => {
+        // Convert non-string inputs to strings
+        const textStr = String(text);
+        return textStr.replace(/[\uD835][\uDC00-\uDFFF]/g, (char) => {
             const code = char.codePointAt(0);
             if (!code)
                 return char;
@@ -187,19 +189,18 @@ class UnicodePreviewModal extends obsidian_1.Modal {
         const { contentEl } = this;
         contentEl.createEl("h2", { text: "Unicode Normalization Preview" });
         contentEl.createEl("h3", { text: "Original:" });
-        const originalDiv = contentEl.createEl("div", {
+        contentEl.createEl("div", {
             text: this.originalText,
             cls: "unicode-preview-original"
         });
-        originalDiv.style.cssText = "padding: 10px; border: 1px solid var(--background-modifier-border); margin-bottom: 10px; font-family: monospace;";
         contentEl.createEl("h3", { text: "Normalized:" });
-        const normalizedDiv = contentEl.createEl("div", {
+        contentEl.createEl("div", {
             text: this.normalizedText,
             cls: "unicode-preview-normalized"
         });
-        normalizedDiv.style.cssText = "padding: 10px; border: 1px solid var(--background-modifier-border); margin-bottom: 20px; font-family: monospace;";
-        const buttonContainer = contentEl.createEl("div");
-        buttonContainer.style.cssText = "display: flex; gap: 10px; justify-content: flex-end;";
+        const buttonContainer = contentEl.createEl("div", {
+            cls: "unicode-preview-buttons"
+        });
         const applyButton = buttonContainer.createEl("button", { text: "Apply Changes" });
         applyButton.onclick = () => {
             const activeView = this.app.workspace.getActiveViewOfType(obsidian_1.MarkdownView);

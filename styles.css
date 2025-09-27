@@ -1,0 +1,19 @@
+/* Unicode Text Normalizer Plugin Styles */
+
+.unicode-preview-original,
+.unicode-preview-normalized {
+    padding: 10px;
+    border: 1px solid var(--background-modifier-border);
+    margin-bottom: 10px;
+    font-family: var(--font-monospace);
+}
+
+.unicode-preview-normalized {
+    margin-bottom: 20px;
+}
+
+.unicode-preview-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+}
